@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graph Connected Components Visualizer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Graph Visualizer</h1>
+
+        <div class="controls">
+            <div class="control-group">
+                <button id="randomUndirected">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path d="M7 3a1 1 0 000 2h6a1 1 0 100-2H7zM4 7a1 1 0 011-1h10a1 1 0 110 2H5a1 1 0 01-1-1zM2 11a1 1 0 011-1h14a1 1 0 110 2H3a1 1 0 01-1-1zM3 15a1 1 0 100 2h14a1 1 0 100-2H3z" /></svg>
+                    New Undirected
+                </button>
+                <button id="randomDirected">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M12.293 3.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 9H4a1 1 0 110-2h10.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                    New Directed
+                </button>
+            </div>
+            <div class="control-group">
+                <label for="startNode">Start Node:</label>
+                <input type="number" id="startNode" value="0" min="0">
+                <button id="runBFS">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path d="M4.632 3.632a1 1 0 011.414 0L10 7.586l3.954-3.954a1 1 0 111.414 1.414L11.414 9l3.954 3.954a1 1 0 11-1.414 1.414L10 10.414l-3.954 3.954a1 1 0 11-1.414-1.414L8.586 9 4.632 5.046a1 1 0 010-1.414z" /></svg>
+                    Run BFS
+                </button>
+                <button id="runDFS">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path d="M3 3a1 1 0 011-1h12a1 1 0 011 1v3a1 1 0 01-1 1H4a1 1 0 01-1-1V3zm2 10a1 1 0 011-1h8a1 1 0 011 1v3a1 1 0 01-1 1H6a1 1 0 01-1-1v-3zm0-5a1 1 0 011-1h8a1 1 0 011 1v3a1 1 0 01-1 1H6a1 1 0 01-1-1V8z" /></svg>
+                    Run DFS
+                </button>
+            </div>
+            <div class="control-group">
+                <button id="toggleSim" class="danger-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8 7a1 1 0 00-1 1v4a1 1 0 001 1h4a1 1 0 001-1V8a1 1 0 00-1-1H8z" clip-rule="evenodd" /></svg>
+                    Pause Layout
+                </button>
+                <button id="reset" class="danger-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7V9a1 1 0 01-2 0V3a1 1 0 011-1zm.004 13.049a5.002 5.002 0 008.001-3.666 1 1 0 111.885-.666A7.002 7.002 0 012.398 12.566V10a1 1 0 112 0v5a1 1 0 01-1 1h-5a1 1 0 110-2h2.004z" clip-rule="evenodd" /></svg>
+                    Reset
+                </button>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <canvas id="graphCanvas"></canvas>
+            
+            <div class="info-panels">
+                <div id="adj-list-container">
+                    <h2>Adjacency List</h2>
+                    <pre id="adj-list-display"></pre>
+                </div>
+                <div id="traversal-log-container">
+                    <h2>Traversal Log</h2>
+                    <pre id="traversal-log-display"></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
